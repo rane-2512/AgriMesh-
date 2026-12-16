@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Farmer Login | AgriMesh{% endblock %}
+{% block content %}
+<div class="form-wrap narrow">
+  <div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h1>Farmer Login</h1><p>Log in to view your dashboard and products.</p></div>
+  <form method="POST" class="panel form-grid single">
+    <label>User ID<input name="user_id" required placeholder="Enter your User ID"></label>
+    <label>Password<input type="password" name="password" required placeholder="Enter your password"></label>
+    <button class="btn primary full" type="submit">Login to Dashboard</button>
+    <p class="form-bottom full">New to AgriMesh? <a href="{{ url_for('register') }}">Register as a farmer</a></p>
+  </form>
+</div>
+{% endblock %}

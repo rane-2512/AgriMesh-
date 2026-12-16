@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add Product | AgriMesh{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <div class="form-heading"><span class="eyebrow">AGRICULTURAL RESOURCE MANAGEMENT</span><h1>Add Available Product</h1><p>Enter the details of a crop or resource. You can add more products separately.</p></div>
+  <form method="POST" class="panel form-grid">
+    <div class="full info-note">Each saved product receives its own Item ID automatically. You do not need to enter an ID manually.</div>
+    <label>Item / Crop Name<input name="item_name" required placeholder="Example: Wheat, Tomato, Rice"></label>
+    <label>Product Type
+      <select name="item_type" required>
+        <option value="">Select product type</option>
+        <option>Grain</option><option>Vegetable</option><option>Fruit</option><option>Pulse</option><option>Seed</option><option>Fertilizer</option><option>Other</option>
+      </select>
+    </label>
+    <label>Date of Planting<input type="date" name="planting_date" max="{{ today }}" required></label>
+    <label>Expected Date of Harvesting<input type="date" name="harvest_date" min="{{ today }}" required></label>
+    <label>Available Quantity<input type="number" name="quantity" min="0.01" step="0.01" required placeholder="Example: 250"></label>
+    <label>Quantity Unit
+      <select name="unit" required><option value="">Select unit</option><option>kg</option><option>quintal</option><option>tonne</option><option>litre</option><option>bags</option><option>pieces</option></select>
+    </label>
+    <label class="full">Description (optional)<textarea name="description" rows="3" placeholder="Quality, variety or other useful details"></textarea></label>
+    <div class="form-actions full"><a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn primary" type="submit">Save Product</button></div>
+  </form>
+</div>
+{% endblock %}

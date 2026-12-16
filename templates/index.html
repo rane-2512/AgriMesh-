@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Welcome | AgriMesh{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SMART VILLAGE RESOURCE MANAGEMENT</span>
+    <h1>Grow better.<br><span>Share smarter.</span></h1>
+    <p>A simple digital space for farmers to manage their details and keep track of crops and resources available for the village.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('register') }}">Create Farmer Account</a>
+      <a class="btn secondary" href="{{ url_for('login') }}">Farmer Login</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="sun"></div><div class="field field-one"></div><div class="field field-two"></div>
+    <div class="plant">🌾</div>
+    <div class="art-label"><strong>One farmer, many products</strong><small>Keep all your crop records together</small></div>
+  </div>
+</section>
+<section class="feature-row">
+  <article class="feature"><span>👩‍🌾</span><h3>Farmer Profile</h3><p>Keep your contact, village and land details in one place.</p></article>
+  <article class="feature"><span>🌱</span><h3>Crop Records</h3><p>Add multiple products with planting and expected harvest dates.</p></article>
+  <article class="feature"><span>📋</span><h3>Product List</h3><p>View and manage all the products you have added.</p></article>
+</section>
+{% endblock %}

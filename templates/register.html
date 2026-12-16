@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Farmer Registration | AgriMesh{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <div class="form-heading"><span class="eyebrow">JOIN AGRIMESH</span><h1>Farmer Registration</h1><p>Create your account to manage your agricultural resources.</p></div>
+  <form method="POST" class="panel form-grid">
+    <label>User ID<input name="user_id" required maxlength="50" placeholder="Create a unique user ID"></label>
+    <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+    <label>Full Name<input name="name" required placeholder="Enter your full name"></label>
+    <label>Mobile Number<input name="mobile" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile number"></label>
+    <label>Village<input name="village" required placeholder="Enter village name"></label>
+    <label>Location / Address<input name="location" required placeholder="Area, taluka, district"></label>
+    <label class="full">Total Agricultural Land (in gunthas)<input type="number" name="land_guntas" min="0" step="0.01" required placeholder="Example: 20"></label>
+    <button class="btn primary full" type="submit">Create Account</button>
+    <p class="form-bottom full">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Farmer Dashboard | AgriMesh{% endblock %}
+{% block content %}
+<div class="dashboard-top">
+  <div><span class="eyebrow">FARMER WORKSPACE</span><h1>Welcome, {{ farmer.name }} 👋</h1><p>Here is your profile and agricultural product summary.</p></div>
+  <a class="btn primary" href="{{ url_for('add_product') }}">＋ Add New Product</a>
+</div>
+<section class="profile-grid">
+  <article class="panel profile-card">
+    <div class="section-title"><div><span class="eyebrow">YOUR PROFILE</span><h2>Farmer Details</h2></div><span class="avatar">👨‍🌾</span></div>
+    <div class="details-grid">
+      <div><small>User ID</small><strong>{{ farmer.user_id }}</strong></div>
+      <div><small>Mobile Number</small><strong>{{ farmer.mobile }}</strong></div>
+      <div><small>Village</small><strong>{{ farmer.village }}</strong></div>
+      <div><small>Location</small><strong>{{ farmer.location }}</strong></div>
+      <div><small>Total Land</small><strong>{{ farmer.land_guntas }} gunthas</strong></div>
+    </div>
+  </article>
+  <article class="stat-card"><span class="stat-icon">🌾</span><small>PRODUCTS ADDED</small><strong>{{ products|length }}</strong><p>Available crop/resource records</p></article>
+</section>
+<div class="section-title products-heading"><div><span class="eyebrow">YOUR AGRICULTURAL RESOURCES</span><h2>My Available Products</h2></div><a class="text-link" href="{{ url_for('add_product') }}">Add another product →</a></div>
+{% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+    <article class="panel product-card">
+      <div class="product-card-top"><span class="crop-icon">🌱</span><span class="item-id">ITEM #{{ product.product_id }}</span></div>
+      <h3>{{ product.item_name }}</h3><span class="type-pill">{{ product.item_type }}</span>
+      <div class="quantity"><strong>{{ product.quantity }} {{ product.unit }}</strong><small>Available quantity</small></div>
+      <div class="date-row"><div><small>Planting date</small><strong>{{ product.planting_date }}</strong></div><div><small>Expected harvest</small><strong>{{ product.harvest_date }}</strong></div></div>
+      {% if product.description %}<p class="description">{{ product.description }}</p>{% endif %}
+      <form method="POST" action="{{ url_for('delete_product', product_id=product.product_id) }}" onsubmit="return confirm('Delete this product record?');">
+        <button class="delete-btn" type="submit">Delete product</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state panel"><span>🧺</span><h3>No products added yet</h3><p>Start by adding the crops or resources available on your farm.</p><a class="btn primary" href="{{ url_for('add_product') }}">Add Your First Product</a></div>
+{% endif %}
+{% endblock %}
