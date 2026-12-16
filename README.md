@@ -1,50 +1,124 @@
-# AgriMesh – Farmer Portal
+# 🌱 AgriMesh – Smart Village Resource Management System
 
-A beginner-friendly farmer registration, login and agricultural product management web application.
+AgriMesh is a web-based Smart Village Resource Management System designed to connect farmers and villagers. It aims to manage agricultural resources, identify local requirements, and encourage resource sharing through a barter-based exchange system.
 
-## Technology
-- Frontend: HTML5, CSS3, Jinja templates
-- Backend: Python Flask
-- Database: MySQL
+## 🎯 Objectives
 
-## Features
-- Farmer registration with unique User ID and password
-- Secure password hashing (passwords are not stored as plain text)
-- Login and logout using a session
-- Farmer profile and land area in gunthas
-- Add multiple crop/resource records
-- Auto-generated Item ID for every product
-- Planting date, expected harvest date, quantity and unit
-- View all products added by the logged-in farmer
-- Delete a product record
+- Connect farmers and villagers on a common platform.
+- Manage available agricultural resources.
+- Maintain records of resource requirements.
+- Support resource exchange through a barter system.
+- Reduce agricultural wastage and improve local resource utilization.
 
-## Setup (Windows)
+## 🛠️ Technology Stack
+
+- **Frontend:** HTML5, CSS3, Jinja Templates
+- **Backend:** Python Flask
+- **Database:** MySQL
+
+## 📌 Implemented Features – Farmer Portal
+
+- Farmer registration with unique User ID and password.
+- Login and logout functionality.
+- Password hashing for secure password storage.
+- Farmer profile management.
+- Land area management in gunthas.
+- Add multiple agricultural products.
+- Automatic Item ID generation.
+- Record planting date and expected harvest date.
+- Manage product quantity and unit.
+- View and delete product records.
+
+## 📂 Project Structure
+
+```text
+AgriMesh-Farmer-Portal/
+│
+├── app.py
+├── schema.sql
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── static/
+│   └── style.css
+│
+└── templates/
+    ├── base.html
+    ├── index.html
+    ├── login.html
+    ├── register.html
+    ├── dashboard.html
+    └── add_product.html
+```
+
+## 🚀 Setup and Installation
 
 1. Install Python and MySQL.
-2. Open MySQL Workbench or the MySQL command line.
-3. Run the complete `schema.sql` file to create the `agrimesh` database and tables.
-4. Open `app.py` and replace `YOUR_MYSQL_PASSWORD` with your MySQL root password. If your MySQL username is different, update `DB_CONFIG`.
-5. Open Command Prompt in this project folder and run:
+2. Clone the repository.
+3. Create a virtual environment:
 
-   ```bash
-   python -m venv venv
-   venv\\Scripts\\activate
-   pip install -r requirements.txt
-   python app.py
-   ```
+```bash
+python -m venv venv
+```
 
-6. Open the local address shown in the terminal (usually http://127.0.0.1:5000).
+4. Activate the environment:
 
-## How to use
-1. Choose **Register** and create a farmer account.
-2. Log in using the User ID and password.
-3. The dashboard displays your profile and all your products.
-4. Select **Add Product** to enter another crop/resource.
-5. Repeat whenever you have another product to record.
-6. Use the delete option to remove an incorrect product entry.
+```bash
+venv\Scripts\activate
+```
 
-## Important notes
-- `product_id` is generated automatically by MySQL and acts as the Item ID.
-- One farmer can have many products. Each product is linked to its farmer through `farmer_id`.
-- For a real deployment, set a strong random `app.secret_key`, use environment variables for database credentials, turn off Flask debug mode, and enable HTTPS.
-- This starter version covers farmer accounts and product availability. Villager requirements and barter requests can be added as the next AgriMesh modules.
+5. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+6. Execute the `schema.sql` file in MySQL Workbench.
+7. Configure your MySQL database credentials in `app.py`.
+8. Run the application:
+
+```bash
+python app.py
+```
+
+9. Open `http://127.0.0.1:5000` in your browser.
+
+## 📌 Planned Modules
+
+### Module 1: User and Farmer Management
+- Farmer and villager registration.
+- User profiles and village details.
+- Admin user management.
+
+### Module 2: Agricultural Resource and Requirement Management
+- Add available crops and resources.
+- Maintain resource quantities.
+- Add and manage village requirements.
+
+### Module 3: Barter and Exchange Management
+- View available resources for exchange.
+- Send exchange requests.
+- Accept or reject exchange requests.
+- Track exchange status.
+
+## 🌍 Expected Outcome
+
+AgriMesh aims to provide a digital platform that improves communication between farmers and villagers, encourages resource sharing, reduces wastage, and supports village self-sufficiency.
+
+## 🔮 Future Scope
+
+- Weather-based crop suggestions.
+- Soil fertility analysis.
+- Village demand forecasting.
+- Smart crop planning.
+- Advanced analytics dashboard.
+
+## 📌 Project Status
+
+The Farmer Portal module is implemented. Additional resource requirement and barter exchange modules are planned for future development.
+
+---
+
+**AgriMesh – Connecting Villages, Sharing Resources. 🌱**
+
